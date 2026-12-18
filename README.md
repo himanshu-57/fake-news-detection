@@ -11,10 +11,10 @@ Paste a news article and get a prediction of whether it is real or fake. The app
 Article → cleaning → tokenizer (256 tokens) → fine-tuned BERT → real/fake probability
 
 1. The dataset is an ISOT-derived fake/real news set (about 34,000 articles, balanced between classes) loaded from Hugging Face.
-2. Cleaning removes URLs, "Reuters" mentions and datelines, image-caption leftovers (such as "Featured Image" and "Getty Images") and duplicate articles. This leaves 34,098 articles.
+2. 2. Cleaning removes URLs, "Reuters" mentions, image-caption leftovers (such as "Featured Image" and "Getty Images") and duplicate articles. This leaves 34,098 articles.
 3. The data is split 70/15/15 with a stratified split and a fixed seed: 23,868 train, 5,115 validation, 5,115 test.
 4. `bert-base-uncased` is fine-tuned for 2 epochs (learning rate 2e-5, batch size 32, max length 256, fp16) on a Kaggle T4 GPU. The best checkpoint is picked by validation F1.
-5. The Streamlit app tokenizes the pasted article, runs the model and shows the probability that it is real.
+5. The Streamlit app tokenizes the pasted article, runs the model and shows the predicted label and the model’s confidence.
 
 ## Results
 

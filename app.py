@@ -12,6 +12,7 @@ def load():
     return tok, model
 
 def clean(t):
+    t = re.sub(r"https?://\S+", "", t)
     t = re.sub(r"\(Reuters\)\s*-?\s*", "", t, flags=re.I)
     t = re.sub(r"(Thomson\s+)?Reuters", "", t, flags=re.I)
     t = re.sub(r"featured image|getty images?|pic\.twitter\.com/?\S*|(image|photo|video)s? (via|by|credit)[^.]{0,60}", "", t, flags=re.I)
